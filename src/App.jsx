@@ -197,9 +197,9 @@ function TaskItem({ task, toggleDone, deleteTask, handleDragStart }) {
           className="scale-75 flex-shrink-0"
         />
 
-      <span className="flex-1 min-w-0 truncate text-[10px]">
+  <span className="flex-1 min-w-0 whitespace-normal break-words text-[10px] leading-tight line-clamp-2">
   {task.text}
-</span>
+</span>  
 
         
       </div>
