@@ -168,7 +168,15 @@ function TaskItem({ task, toggleDone, deleteTask, handleDragStart }) {
   return (
     <div
       draggable
-      onDragStart={() => handleDragStart(task)}
+    
+
+      onDragStart={() => {
+  clearTimeout(pressTimer);
+  handleDragStart(task);
+}}
+
+
+      
       onPointerDown={startPress}
       onPointerUp={cancelPress}
       onPointerLeave={cancelPress}
