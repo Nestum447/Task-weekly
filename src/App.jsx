@@ -160,7 +160,7 @@ function TaskItem({ task, toggleDone, deleteTask, handleDragStart }) {
       if (confirm("¿Borrar esta tarea?")) {
         deleteTask(task.id);
       }
-    }, 600);
+    }, 2000);
   };
 
   const cancelPress = () => clearTimeout(pressTimer);
