@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+8import { useState, useEffect } from "react";
 
 export default function App() {
   const [currentMonth, setCurrentMonth] = useState(() => {
@@ -193,7 +193,9 @@ function TaskItem({ task, toggleDone, deleteTask, handleDragStart }) {
     >
       <div
         onClick={() => toggleDone(task.id)}
-        className="cursor-pointer flex items-center gap-1 w-full"
+
+
+        className="cursor-pointer flex items-center gap-1 flex-1 min-w-0"
       >
         <input
           type="checkbox"
