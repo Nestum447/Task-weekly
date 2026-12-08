@@ -168,21 +168,16 @@ function TaskItem({ task, toggleDone, deleteTask, handleDragStart }) {
   return (
     <div
       draggable
-    
-
       onDragStart={() => {
-  clearTimeout(pressTimer);
-  handleDragStart(task);
-}}
-
-
-      
+        clearTimeout(pressTimer);
+        handleDragStart(task);
+      }}
       onPointerDown={startPress}
       onPointerUp={cancelPress}
       onPointerLeave={cancelPress}
       className={`
         p-1 mb-1 rounded shadow text-[10px]
-        flex justify-between items-center
+        flex items-center gap-1 w-full min-w-0
         transition cursor-pointer
         ${
           task.done
@@ -193,36 +188,33 @@ function TaskItem({ task, toggleDone, deleteTask, handleDragStart }) {
     >
       <div
         onClick={() => toggleDone(task.id)}
-
-
         className="cursor-pointer flex items-center gap-1 flex-1 min-w-0"
       >
         <input
           type="checkbox"
           checked={task.done}
           readOnly
-          className="scale-75"
+          className="scale-75 flex-shrink-0"
         />
 
-        <span className="truncate w-20">
+        <span className="truncate flex-1 min-w-0">
           {task.text}
         </span>
       </div>
 
       <button
-  onClick={(e) => {
-    e.stopPropagation();
-    if (confirm("¿Deseas eliminar esta tarea?")) {
-      deleteTask(task.id);
-    }
-  }}
-  className="text-red-500 text-sm flex-shrink-0 px-2"
->
-  🗑️
-</button>
-
-
-      
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          if (confirm("¿Deseas eliminar esta tarea?")) {
+            deleteTask(task.id);
+          }
+        }}
+        className="text-red-500 text-base flex-shrink-0 px-2"
+        title="Eliminar tarea"
+      >
+        🗑️
+      </button>
     </div>
   );
 }
