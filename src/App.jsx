@@ -203,20 +203,23 @@ function TaskItem({ task, toggleDone, deleteTask, handleDragStart }) {
 
         
       </div>
+<button
+  onPointerDown={(e) => e.stopPropagation()}
+  onClick={(e) => {
+    e.stopPropagation();
+    if (confirm("¿Deseas eliminar esta tarea?")) {
+      deleteTask(task.id);
+    }
+  }}
+  className="text-red-500 text-[10px] flex-shrink-0 px-0.5 leading-none"
+  title="Eliminar"
+>
+  🗑️
+</button>
+      
+        
 
-      <button
-        onPointerDown={(e) => e.stopPropagation()}
-        onClick={(e) => {
-          e.stopPropagation();
-          if (confirm("¿Deseas eliminar esta tarea?")) {
-            deleteTask(task.id);
-          }
-        }}
-        className="text-red-500 text-base flex-shrink-0 px-2"
-        title="Eliminar tarea"
-      >
-        🗑️
-      </button>
+        
     </div>
   );
 }
