@@ -208,15 +208,15 @@ function TaskItem({ task, toggleDone, deleteTask, handleDragStart }) {
           {task.text}
         </span>
       </div>
-<button
+
+      <button
   onClick={(e) => {
     e.stopPropagation();
     if (confirm("¿Deseas eliminar esta tarea?")) {
       deleteTask(task.id);
     }
   }}
-  className="text-red-500 hover:text-red-700 px-1"
-  title="Eliminar tarea"
+  className="text-red-500 text-sm flex-shrink-0 px-2"
 >
   🗑️
 </button>
