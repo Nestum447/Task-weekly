@@ -151,6 +151,7 @@ export default function App() {
   );
 }
 
+
 function TaskItem({ task, toggleDone, deleteTask, handleDragStart }) {
   let pressTimer = null;
 
@@ -171,17 +172,33 @@ function TaskItem({ task, toggleDone, deleteTask, handleDragStart }) {
       onPointerDown={startPress}
       onPointerUp={cancelPress}
       onPointerLeave={cancelPress}
-      className={`bg-white p-1 mb-1 rounded shadow text-[10px] flex justify-between items-center active:bg-gray-200 transition ${
-        task.done ? "line-through" : ""
-      }`}
+      className={`
+        p-1 mb-1 rounded shadow text-[10px]
+        flex justify-between items-center
+        transition cursor-pointer
+        ${
+          task.done
+            ? "bg-yellow-300 border border-yellow-500"
+            : "bg-white"
+        }
+      `}
     >
       <div
         onClick={() => toggleDone(task.id)}
         className="cursor-pointer flex items-center gap-1 w-full"
       >
-        <input type="checkbox" checked={task.done} readOnly className="scale-75" />
-        <span className="truncate w-20">{task.text}</span>
+        <input
+          type="checkbox"
+          checked={task.done}
+          readOnly
+          className="scale-75"
+        />
+
+        <span className="truncate w-20">
+          {task.text}
+        </span>
       </div>
     </div>
   );
-            }
+}
+
